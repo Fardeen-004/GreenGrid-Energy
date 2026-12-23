@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenGrid Energy | Solar Operations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>☀ GreenGrid Energy</h1>
+            <p>Solar Farm Operations & Reliability Portal</p>
+        </div>
+
+        <div class="app-info">
+            <span>Application Version: v{{ version }}</span>
+            <span class="health">● Application Healthy</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <h2>Operations Overview</h2>
+
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Facilities</h3>
+                <p>{{ total_facilities }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Generation</h3>
+                <p>{{ total_generation }} kW</p>
+            </div>
+
+            <div class="card">
+                <h3>Facilities Offline</h3>
+                <p>{{ offline_count }}</p>
+            </div>
+
+        </section>
+
+        <h2>Solar Facility Status</h2>
+
+        <section class="facility-grid">
+
+            {% for facility in facilities %}
+
+            <div class="facility-card">
+
+                <h3>{{ facility.name }}</h3>
+
+                <div class="facility-data">
+                    <p>
+                        Generation:
+                        <strong>{{ facility.generation }} kW</strong>
+                    </p>
+
+                    <p>
+                        Target:
+                        <strong>{{ facility.target }} kW</strong>
+                    </p>
+                </div>
+
+                <div class="status {{ facility.status | lower }}">
+                    {{ facility.status }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GreenGrid Energy | Solar Operations Portal</p>
+        <p>Infrastructure Reliability & Monitoring Project</p>
+    </footer>
+
+</body>
+</html>
