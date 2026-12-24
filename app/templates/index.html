@@ -20,7 +20,9 @@
 
         <div class="app-info">
             <span>Application Version: v{{ version }}</span>
-            <span class="health">● Application Healthy</span>
+            <span class="health" id="app-health" role="status" aria-live="polite">
+                ● Checking Application...
+            </span>
         </div>
     </header>
 
@@ -85,6 +87,37 @@
         <p>GreenGrid Energy | Solar Operations Portal</p>
         <p>Infrastructure Reliability & Monitoring Project</p>
     </footer>
+<script>
+    async function checkApplicationHealth() {
+        const healthElement = document.getElementById("app-health");
 
+        try {
+            const response = await fetch("/health", {
+                cache: "no-store"
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.status === "healthy") {
+                healthElement.textContent = "● Application Healthy";
+                healthElement.style.backgroundColor = "#d8f8e7";
+                healthElement.style.color = "#087443";
+            } else {
+                healthElement.textContent = "● Application Unhealthy";
+                healthElement.style.backgroundColor = "#ffe0e0";
+                healthElement.style.color = "#b42318";
+            }
+
+        } catch (error) {
+            healthElement.textContent = "● Application Unreachable";
+            healthElement.style.backgroundColor = "#e5e7eb";
+            healthElement.style.color = "#374151";
+        }
+    }
+
+    checkApplicationHealth();
+
+    setInterval(checkApplicationHealth, 10000);
+</script>
 </body>
 </html>
